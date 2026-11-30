@@ -24,13 +24,21 @@ const { chromium } = require(process.argv[2] || 'playwright');
     assert.ok(activeCount > 0 && activeCount < total);
     await page.locator('[data-stage="archive"]').click();
     assert.equal(await page.locator('.job:visible').count() + activeCount, total, 'Active and archived views partition the full history');
-    for (const company of ['GIGA IT', 'Aptonet', 'EX Squared LATAM', 'TrainMind']) {
+    for (const company of ['GIGA IT', 'Aptonet', 'TrainMind', 'SR DBA — ília']) {
       const closed = page.locator('.job').filter({ has: page.locator('h2', { hasText: company }) });
       assert.equal(await closed.isVisible(), true, `${company} is archived`);
       assert.equal(await closed.getAttribute('data-status'), 'encerrada');
       assert.notEqual(await closed.locator('[name="response"]').inputValue(), 'negativa', 'A closed announcement is not a rejection');
     }
     await page.locator('[data-stage="all"]').click();
+    for (const [title, status] of [
+      ['Senior Database Administrator / SQL Developer — EX Squared LATAM', 'nao_priorizar'],
+      ['PostgreSQL DBA — smartData Enterprises', 'enviada'],
+      ['Senior Oracle DBA — FECUND Software Services', 'contato'],
+    ]) {
+      const job = page.locator('.job').filter({ has: page.locator('h2', { hasText: title }) });
+      assert.equal(await job.getAttribute('data-status'), status);
+    }
     await page.locator('#search-jobs').fill('Sezzle');
     assert.equal(await page.locator('.job:visible').count(), 1);
     const sezzle = page.locator('.job').filter({ has: page.locator('h2', { hasText: 'Sezzle' }) });
