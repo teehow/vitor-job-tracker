@@ -3,6 +3,14 @@
   "timezone": "America/Sao_Paulo",
   "jobs": [
     {
+      "key": "url-https://ar.linkedin.com/company/hunting-talent-hr",
+      "title": "Database Administrator (Ssr/Sr) — Hunting Talent",
+      "url": "https://ar.linkedin.com/company/hunting-talent-hr",
+      "checkedAt": "2026-12-02T11:01:47-03:00",
+      "availability": "application_sent",
+      "evidence": "Candidatura por e-mail em 02/12/2026 às 08h33 (Brasília), com currículo anexado. O link é a página institucional da recrutadora. Aguardando retorno."
+    },
+    {
       "key": "url-https://emvo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3002/job/4790",
       "title": "Administrator, Database, II — Carrington/Vylla",
       "url": "https://emvo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3002/job/4790",
